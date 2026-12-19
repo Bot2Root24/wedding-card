@@ -254,8 +254,8 @@ function openInvite(){
     typeName("groomName", D.groom.name, .4);
     typeName("brideName", D.bride.name, .4 + D.groom.name.length * .05 + .4);
     ups.forEach(u => u());
-  }, 1300);
-  setTimeout(() => gate.remove(), 3200);
+  }, 850);
+  setTimeout(() => gate.remove(), 2200);
 }
 $("openBtn").addEventListener("click", openInvite);
 $("gate").addEventListener("click", e => { if (e.target.closest(".doors")) openInvite(); });
@@ -286,8 +286,9 @@ tassel.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "
 
 /* ---------------- loader ---------------- */
 const ready = Promise.race([
-  Promise.all([document.fonts ? document.fonts.ready : 0, new Promise(r => addEventListener("load", r))]),
-  new Promise(r => setTimeout(r, 2500)),
+  // only the opening card's fonts matter here; everything else loads behind the doors
+  document.fonts ? Promise.all([document.fonts.load('400 40px "Great Vibes"'), document.fonts.load('500 13px Mukta')]) : 0,
+  new Promise(r => setTimeout(r, 1200)),
 ]);
 ready.then(() => $("loader").classList.add("done"));
 }

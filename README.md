@@ -9,6 +9,7 @@ A static site with no build step. All files sit in one folder, the same as in th
 - `app.js`: behaviour (gatefold opening, scroll, carousel, petals, music)
 - `song.mp3`: background song ("Aaj Sajeya")
 - `CNAME`: tells GitHub Pages to serve `wedding.bot2root.com`
+- `*.woff2`: the fonts, self-hosted so the page loads faster than with Google Fonts
 
 ## Change something later
 Edit the file here (or ask Claude), then upload the changed file to the repo on github.com
