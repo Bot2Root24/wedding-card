@@ -69,7 +69,7 @@ txt("venueName", D.venue.name); txt("venueAddr", D.venue.address);
 $("mapCard").href = $("dirBtn").href = D.venue.mapsUrl;
 txt("closeHi", D.closing.hindi); txt("closeLine", D.closing.line); txt("families", D.closing.families);
 if (!D.closing.families) $("families").hidden = true;
-txt("monoEnd", D.monogram.join(" & ")); txt("endDate", D.wedding.dateLabel);
+$("monoEnd").innerHTML = `${esc(D.monogram[0])}<i>&amp;</i>${esc(D.monogram[1])}`; txt("endDate", D.wedding.dateLabel);
 document.querySelectorAll(".bloom").forEach(b => b.innerHTML = MANDALA);
 const rec = document.querySelector(".reception");
 for (let i = 0; i < 14; i++){ const s = document.createElement("i"); s.className = "sparkle";
@@ -200,7 +200,7 @@ function burst(x, y, n = 70, a0 = null, spread = Math.PI * 2, power = 1){
     const a = a0 === null ? Math.random() * Math.PI * 2 : a0 + (Math.random() - .5) * spread;
     const v = (3 + Math.random() * 6) * power;
     bits.push({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - (a0 === null ? 3 : 0), life: 1, c: CONF[i % CONF.length],
-      w: 6 + Math.random() * 6, r: Math.random() * 6, round: Math.random() < .3, flip: Math.random() * 6});
+      w: 7 + Math.random() * 8, r: Math.random() * 6, round: Math.random() < .3, flip: Math.random() * 6});
   }
 }
 let running = false, last = 0;
@@ -215,7 +215,7 @@ function frame(t){
     cx.globalAlpha = .7; cx.drawImage(p.img, -14, -20); cx.globalAlpha = 1; cx.restore();
   }
   for (let i = bits.length - 1; i >= 0; i--){
-    const b = bits[i]; b.vy += .16 * dt; b.vx *= .985; b.x += b.vx * dt; b.y += b.vy * dt; b.life -= .008 * dt; b.r += .08 * dt; b.flip += .15 * dt;
+    const b = bits[i]; b.vy += .16 * dt; b.vx *= .985; b.x += b.vx * dt; b.y += b.vy * dt; b.life -= .0065 * dt; b.r += .08 * dt; b.flip += .15 * dt;
     if (b.life <= 0 || b.y > H + 20){ bits.splice(i, 1); continue; }
     cx2.globalAlpha = Math.min(1, b.life * 1.6); cx2.fillStyle = b.c; cx2.save(); cx2.translate(b.x, b.y); cx2.rotate(b.r); cx2.scale(1, Math.cos(b.flip));
     if (b.round){ cx2.beginPath(); cx2.arc(0, 0, b.w / 3, 0, 6.283); cx2.fill(); } else cx2.fillRect(-b.w / 2, -b.w / 4, b.w, b.w / 2);
@@ -278,9 +278,12 @@ function setOpen(){
   paper.classList.remove("drag"); paper.style.height = FULL + "px"; scroll.classList.add("opened");
   setTimeout(() => {
     const r = paper.getBoundingClientRect();
-    burst(r.left + r.width / 2, r.top + r.height * .45, 70, null, 0, 1.1);          // pop from the date
-    burst(r.left - 6, r.bottom, 45, -Math.PI / 2 + .45, .6, 1.6);                     // left cannon
-    burst(r.right + 6, r.bottom, 45, -Math.PI / 2 - .45, .6, 1.6);                    // right cannon
+    const cxm = r.left + r.width / 2, cym = Math.min(Math.max(r.top + r.height * .45, 80), H - 80);
+    burst(cxm, cym, 110, null, 0, 1.25);                                   // big pop from the date
+    burst(6, H * .8, 70, -Math.PI / 2 + .55, .55, 2.1);                    // left screen-edge cannon
+    burst(W - 6, H * .8, 70, -Math.PI / 2 - .55, .55, 2.1);                // right screen-edge cannon
+    setTimeout(() => { for (let k = 0; k < 6; k++) burst(W * (k + .5) / 6, -10, 14, Math.PI / 2, 1.2, .5); startPetals(); }, 450);  // gentle rain
+    try { navigator.vibrate && navigator.vibrate([30, 40, 30]); } catch {}
     startPetals();
   }, 500);
 }

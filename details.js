@@ -44,7 +44,7 @@ window.DETAILS = {
   },
 
   // Background song. Put the MP3 next to index.html. Empty = no music button.
-  song: "song.mp3",
+  song: "song.mp3?v=7",
 
   // RSVP on WhatsApp. Number with country code, no + or spaces. Empty hides the button.
   rsvpWhatsApp: "", // SAMPLE
