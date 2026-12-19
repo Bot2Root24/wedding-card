@@ -40,7 +40,7 @@ window.DETAILS = {
   venue: {
     name: "Shanti Villa · RSSD",
     address: "Groom's venue · Family courtyard",
-    mapsUrl: "https://www.google.com/maps/place/Shanti+Villa+-+RSSD/@26.0965396,74.1996778,17z/data=!4m6!3m5!1s0x39699d918cf81107:0x3daba5527cdc5bd1!8m2!3d26.0965396!4d74.1996778",
+    mapsUrl: "https://www.google.com/maps/place/Shanti+Villa+-+RSSD/@26.0965172,74.1990949,19z/data=!4m6!3m5!1s0x39699d918cf81107:0x3daba5527cdc5bd1!8m2!3d26.0965172!4d74.1996421!16s%2Fg%2F11lnx4h62_",
   },
 
   // Background song. Put the MP3 next to index.html. Empty = no music button.
