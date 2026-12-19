@@ -27,7 +27,7 @@ window.DETAILS = {
     { name: "Haldi & Mehendi",  scene: "haldi",   date: "Sat, 20 Feb", time: "9:00 am",  place: "Family courtyard",                  dress: "Yellow",       colour: "#f1d36f" },
     { name: "Kalash Poojan",    scene: "kalash",  date: "Sat, 20 Feb", time: "7:00 pm",  place: "Groom's venue · Family courtyard", dress: "Indo-western", colour: "#c7a6d8" }, // SAMPLE dress
     { name: "Sangeet",          scene: "sangeet", date: "Sat, 20 Feb", time: "8:00 pm",  place: "Groom's venue · Family courtyard", dress: "Indo-western", colour: "#c7a6d8" }, // SAMPLE dress (same as Kalash Poojan)
-    { name: "Baraat",           scene: "baraat",  date: "Sun, 21 Feb", time: "Morning",  place: "Departs from the groom's venue",   dress: "Safa & festive wear", colour: "#efb28c" }, // SAMPLE time and dress
+    { name: "Baraat",           scene: "baraat",  date: "Sun, 21 Feb", time: "8:30 am",  place: "Departs from the groom's venue",   dress: "Safa & festive wear", colour: "#efb28c" }, // SAMPLE dress
     { name: "Pheras",           scene: "pheras",  date: "Sun, 21 Feb", time: "11:00 am", place: "At the bride's venue",             dress: "Traditional",  colour: "#e2a3a8" }, // SAMPLE dress
   ],
 
