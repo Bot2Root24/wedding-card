@@ -39,7 +39,7 @@ window.DETAILS = {
 
   venue: {
     name: "Family courtyard",
-    address: "Groom's venue · tap the map for directions",
+    address: "Groom's venue",
     mapsUrl: "https://maps.app.goo.gl/yxhZfYsX32LKz9Mm7",
   },
 

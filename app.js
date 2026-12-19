@@ -44,17 +44,17 @@ const MANDALA = `<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" st
 const SCENES = {
   ganesh: GANESH,
   kalash: `<svg viewBox="0 0 120 140"><g fill="#a3b391">${[-60,-35,-12,12,35,60].map(a=>`<ellipse cx="60" cy="40" rx="7" ry="22" transform="rotate(${a} 60 58)"/>`).join("")}</g><ellipse cx="60" cy="34" rx="15" ry="19" fill="#c9a77e"/><path d="M45 36 q15 10 30 0 v6 q-15 10 -30 0z" fill="#e2a3a8"/><rect x="38" y="56" width="44" height="8" rx="4" fill="#c39a4b"/><path d="M42 63 C18 80 22 122 60 128 C98 122 102 80 78 63Z" fill="url(#gg)"/><path d="M30 94 h60" stroke="#fffdf9" stroke-width="2"/><path d="M60 102v16M52 110h16" stroke="#c46a72" stroke-width="2.5" stroke-linecap="round"/>${GOLD}</svg>`,
-  haldi: `<svg viewBox="0 0 100 100"><ellipse cx="50" cy="52" rx="34" ry="10" fill="#f1d36f"/><path d="M16 52 C18 78 82 78 84 52Z" fill="#d6b779"/><path d="M16 52 C18 60 82 60 84 52" fill="none" stroke="#a88a50" stroke-width="1.5"/>${flower(26,36,10,"#f6dc8c","#efc65c",2)}${flower(75,38,9,"#fbe9b0","#f1d36f",2)}</svg>`,
-  mehendi: `<svg viewBox="0 0 100 100"><path d="M50 16 C76 16 86 48 70 68 C55 88 24 78 30 54 C34 40 52 44 50 56" fill="none" stroke="#7d9466" stroke-width="4.5" stroke-linecap="round"/><circle cx="50" cy="56" r="3" fill="#7d9466"/>${[0,1,2,3,4].map(i=>`<circle cx="${30+i*8}" cy="${86-i*2}" r="2.2" fill="#7d9466"/>`).join("")}<path d="M76 8 l10 4 -22 40 -4 -2z" fill="#b89b7a"/></svg>`,
-  sangeet: `<svg viewBox="0 0 100 100"><path d="M18 34 C30 28 70 28 82 34 L82 66 C70 72 30 72 18 66Z" fill="#b99bd0"/><ellipse cx="18" cy="50" rx="7" ry="16" fill="#f3e6c8"/><ellipse cx="82" cy="50" rx="7" ry="16" fill="#f3e6c8"/><path d="M22 36 L36 64 L50 36 L64 64 L78 36" fill="none" stroke="#e8cf8f" stroke-width="2.2"/>${[0,1,2].map(i=>`<path d="M${28+i*20} ${22-i%2*6} l2 -6 2 6 6 2 -6 2 -2 6 -2 -6 -6 -2z" fill="#c39a4b"/>`).join("")}</svg>`,
-  baraat: `<svg viewBox="0 0 100 100"><path d="M20 62 C18 30 82 30 80 62Z" fill="#efb28c"/><path d="M22 52 C40 40 60 40 78 52 M21 58 C40 46 60 46 79 58" stroke="#f6e3c0" stroke-width="2.5" fill="none"/><rect x="20" y="60" width="60" height="8" rx="4" fill="#d9938a"/><circle cx="50" cy="40" r="6" fill="#e8cf8f" stroke="#c39a4b" stroke-width="1.5"/><path d="M50 34 C46 20 56 12 62 8 C58 18 56 26 50 34Z" fill="#fffdf9" stroke="#e3cd9c"/><path d="M80 64 C92 70 92 84 84 92" stroke="#efb28c" stroke-width="7" fill="none" stroke-linecap="round"/></svg>`,
-  pheras: `<svg viewBox="0 0 100 100"><path d="M50 18 C64 36 66 46 58 58 C56 48 52 44 50 40 C48 46 42 50 42 58 C34 48 38 34 50 18Z" fill="#f0b46a"/><path d="M50 36 C56 46 56 52 52 58 C50 54 48 52 50 46 C46 52 46 56 48 58 C42 54 44 44 50 36Z" fill="#f8dc9a"/><path d="M22 60 h56 l-8 24 h-40z" fill="#e2a3a8"/><path d="M22 60 h56" stroke="#c39a4b" stroke-width="4"/><path d="M30 72 h40" stroke="#fffdf9" stroke-width="1.5" stroke-dasharray="4 3"/></svg>`,
+  haldi: `<svg viewBox="0 0 100 100">${GOLD}<g fill="none" stroke="url(#gg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 54 H86"/><path d="M19 54 C23 78 77 78 81 54"/><path d="M40 80 h20"/>${[[34,44],[54,40],[70,46]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3"/>`+[0,60,120,180,240,300].map(a=>`<ellipse cx="${x}" cy="${y-6}" rx="2.6" ry="4" transform="rotate(${a} ${x} ${y})"/>`).join("")).join("")}</g></svg>`,
+  mehendi: `<svg viewBox="0 0 100 100">${GOLD}<g fill="none" stroke="url(#gg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M40 90 C38 78 32 66 31 54 V32 c0-5 7-5 7 0 V50 M38 48 V24 c0-5 7-5 7 0 V48 M45 46 V20 c0-5 7-5 7 0 V48 M52 46 V26 c0-5 7-5 7 0 V56 c4-6 10-8 12-4 c-4 8-8 16-11 24 c-2 6-3 10-4 14"/><circle cx="48" cy="64" r="6"/><circle cx="48" cy="64" r="1.6" fill="url(#gg)"/>${[0,45,90,135,180,225,270,315].map(a=>`<circle cx="${48+10*Math.cos(a*Math.PI/180)}" cy="${64+10*Math.sin(a*Math.PI/180)}" r=".9" fill="url(#gg)"/>`).join("")}</g></svg>`,
+  sangeet: `<svg viewBox="0 0 100 100">${GOLD}<g fill="none" stroke="url(#gg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 38 C34 32 66 32 80 38 V62 C66 68 34 68 20 62 Z"/><ellipse cx="20" cy="50" rx="5" ry="12"/><ellipse cx="80" cy="50" rx="5" ry="12"/><path d="M26 37 L36 63 L46 35 L56 65 L66 35 L74 63"/><path d="M80 20 v-8 l8 -2 v8"/><circle cx="78" cy="20" r="2.4"/><circle cx="86" cy="18" r="2.4"/></g></svg>`,
+  baraat: `<svg viewBox="0 0 100 100">${GOLD}<g fill="none" stroke="url(#gg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 24 L64 66"/><path d="M28 20 L68 60"/><path d="M64 66 C70 74 80 82 88 84 C86 76 78 66 68 60"/><path d="M22 24 l6 -4"/>${[0,1,2,3].map(i=>`<circle cx="${34+i*8}" cy="${36+i*8}" r="1.3" fill="url(#gg)"/>`).join("")}<path d="M20 70 q6 -8 12 0 M26 82 q6 -8 12 0" /></g></svg>`,
+  pheras: `<svg viewBox="0 0 100 100">${GOLD}<g fill="none" stroke="url(#gg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M50 16 C62 32 64 42 57 54 C55 46 52 42 50 38 C48 44 43 48 43 56 C36 46 39 32 50 16 Z"/><path d="M18 60 H82 L74 84 H26 Z"/><path d="M26 70 H74"/><path d="M14 60 H86"/></g></svg>`,
 };
 const TOUCH = `<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="9" fill="rgba(169,147,201,.85)"/><circle cx="20" cy="20" r="16" fill="none" stroke="rgba(169,147,201,.45)" stroke-width="2"/></svg>`;
 
 /* ---------------- fill content ---------------- */
 $("m1").textContent = D.monogram[0]; $("m2").textContent = D.monogram[1];
-$("ganesh").innerHTML = GANESH; $("ganesh2").innerHTML = GANESH; $("sealG").innerHTML = GANESH;
+$("ganesh").innerHTML = GANESH; $("sealG").innerHTML = GANESH;
 document.querySelectorAll(".corner").forEach(c => c.innerHTML = CORNER);
 $("hand").innerHTML = TOUCH;
 txt("inviteLine", D.invitationLine);
@@ -62,14 +62,14 @@ txt("heroDate", `${D.wedding.dayLabel}, ${D.wedding.dateLabel}`);
 const [dd, ...mm] = D.wedding.dateLabel.split(" ");
 txt("sDay", D.wedding.dayLabel); txt("sNum", dd); txt("sMonth", mm.join(" "));
 txt("sTime", D.wedding.timeLabel);
-txt("recDate", `${D.reception.date} · ${D.reception.time}`);
+txt("recDate", D.reception.date); txt("recTime", D.reception.time);
 txt("recSub", D.reception.title || ""); txt("recPlace", D.reception.place);
 if (D.reception.dress) txt("recDress", "Dress code: " + D.reception.dress); else $("recDress").hidden = true;
 txt("venueName", D.venue.name); txt("venueAddr", D.venue.address);
 $("mapCard").href = $("dirBtn").href = D.venue.mapsUrl;
 txt("closeHi", D.closing.hindi); txt("closeLine", D.closing.line); txt("families", D.closing.families);
 if (!D.closing.families) $("families").hidden = true;
-txt("monoEnd", D.monogram.join(" & "));
+txt("monoEnd", D.monogram.join(" & ")); txt("endDate", D.wedding.dateLabel);
 document.querySelectorAll(".bloom").forEach(b => b.innerHTML = MANDALA);
 const rec = document.querySelector(".reception");
 for (let i = 0; i < 14; i++){ const s = document.createElement("i"); s.className = "sparkle";
@@ -151,7 +151,7 @@ function carousel(id, dotsId, items){
   return update;
 }
 const fnCards = D.functions.map(f => `<article class="card"><div class="card-in">
-  <div class="scene" style="background:linear-gradient(160deg,${esc(f.colour)}33,${esc(f.colour)}aa)">${SCENES[f.scene] || SCENES.ganesh}</div>
+  <div class="scene" style="background:radial-gradient(60% 70% at 30% 35%,${esc(f.colour)}88,transparent 70%),radial-gradient(55% 60% at 75% 60%,${esc(f.colour)}55,transparent 70%),radial-gradient(40% 40% at 60% 20%,#ffffff99,transparent 70%)">${SCENES[f.scene] || SCENES.ganesh}</div>
   <h3>${esc(f.name)}</h3><p class="meta">${esc(f.date)} · ${esc(f.time)}</p><p class="meta">${esc(f.place)}</p>
   <div class="dresscode"><span class="sw" style="background:${esc(f.colour)}"></span><div><small>Dress code</small><span>${esc(f.dress)}</span></div></div>
 </div></article>`);
@@ -164,7 +164,7 @@ document.querySelectorAll(".reveal").forEach(el => revealObs.observe(el));
 
 /* ---------------- typed names ---------------- */
 function typeName(id, name, delay){
-  $(id).innerHTML = [...name].map((c, i) => `<span class="ch" style="animation-delay:${delay + i * .09}s">${esc(c)}</span>`).join("");
+  $(id).innerHTML = [...name].map((c, i) => `<span class="ch" style="animation-delay:${delay + i * .05}s">${esc(c)}</span>`).join("");
 }
 
 /* ---------------- petals + confetti (canvas) ---------------- */
@@ -173,13 +173,17 @@ const DPR = Math.min(devicePixelRatio || 1, 2);
 let W = 0, H = 0;
 function size(){ W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR; cx.setTransform(DPR, 0, 0, DPR, 0, 0); }
 size(); addEventListener("resize", size);
-const COLORS = ["#f3d3d0", "#e9b7b9", "#dccff0", "#cbbbe2", "#fffaf2", "#e8cf8f"];
-const sprites = COLORS.map(col => {               // render each petal once
+const COLORS = ["#f3d3d0", "#e9b7b9", "#dccff0", "#fffaf2", "#e8cf8f"];
+const PETALS = ["#f3d3d0", "#ecc0c3", "#f7e3dc", "#fffaf2"];
+const sprites = PETALS.map(col => {               // render each petal once: teardrop with a soft vein
   const c = document.createElement("canvas"); c.width = 28; c.height = 40; const g = c.getContext("2d");
-  const gr = g.createLinearGradient(0, 0, 28, 40); gr.addColorStop(0, col); gr.addColorStop(1, "rgba(0,0,0,.25)");
-  g.fillStyle = col; g.beginPath(); g.ellipse(14, 20, 11, 18, 0, 0, Math.PI * 2); g.fill();
-  g.fillStyle = gr; g.globalAlpha = .35; g.fill(); return c;
+  g.beginPath(); g.moveTo(14, 2); g.bezierCurveTo(28, 14, 22, 36, 14, 38); g.bezierCurveTo(6, 36, 0, 14, 14, 2); g.closePath();
+  const gr = g.createLinearGradient(0, 0, 28, 40); gr.addColorStop(0, "#ffffff"); gr.addColorStop(.35, col); gr.addColorStop(1, col);
+  g.fillStyle = gr; g.fill();
+  g.strokeStyle = "rgba(180,120,120,.25)"; g.lineWidth = 1; g.beginPath(); g.moveTo(14, 8); g.quadraticCurveTo(15, 22, 14, 34); g.stroke();
+  return c;
 });
+let petalStop = 0;
 const petals = [], bits = [];
 function addPetal(top){
   petals.push({x: Math.random() * W, y: top ? -30 - Math.random() * H : Math.random() * H, s: .3 + Math.random() * .35,
@@ -199,26 +203,29 @@ function frame(t){
   cx.clearRect(0, 0, W, H);
   for (const p of petals){
     p.y += p.vy * dt; p.ph += .02 * dt; p.x += Math.sin(p.ph) * .6 * dt; p.r += p.vr * dt;
-    if (p.y > H + 30){ p.y = -30; p.x = Math.random() * W; }
+    if (p.y > H + 30){ if (performance.now() < petalStop){ p.y = -30; p.x = Math.random() * W; } else { p.dead = true; continue; } }
     cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.scale(p.s, p.s * (.6 + .4 * Math.abs(Math.sin(p.ph))));
-    cx.drawImage(p.img, -14, -20); cx.restore();
+    cx.globalAlpha = .7; cx.drawImage(p.img, -14, -20); cx.globalAlpha = 1; cx.restore();
   }
   for (let i = bits.length - 1; i >= 0; i--){
     const b = bits[i]; b.vy += .18 * dt; b.vx *= .985; b.x += b.vx * dt; b.y += b.vy * dt; b.life -= .012 * dt; b.r += .1;
     if (b.life <= 0){ bits.splice(i, 1); continue; }
     cx.globalAlpha = b.life; cx.fillStyle = b.c; cx.save(); cx.translate(b.x, b.y); cx.rotate(b.r); cx.fillRect(-b.w / 2, -b.w / 4, b.w, b.w / 2); cx.restore(); cx.globalAlpha = 1;
   }
+  for (let i = petals.length - 1; i >= 0; i--) if (petals[i].dead) petals.splice(i, 1);
+  if (!petals.length && !bits.length){ running = false; cx.clearRect(0, 0, W, H); return; }
   requestAnimationFrame(frame);
 }
 function startPetals(){ if (running) return; running = true; last = performance.now(); requestAnimationFrame(frame); }
-document.addEventListener("visibilitychange", () => { if (document.hidden) running = false; else if (opened) startPetals(); });
+document.addEventListener("visibilitychange", () => { if (document.hidden) running = false; else if (opened && (petals.length || bits.length)) startPetals(); });
 
 /* ---------------- music ---------------- */
 const audio = $("song"), mbtn = $("music");
 let wantMusic = !!D.song;
-if (D.song){ audio.src = D.song; audio.addEventListener("error", () => { mbtn.hidden = true; wantMusic = false; }); }
+audio.addEventListener("error", () => { if (audio.getAttribute("src")){ mbtn.hidden = true; wantMusic = false; } });
 function playMusic(){
   if (!wantMusic) return;
+  if (!audio.getAttribute("src")) audio.src = D.song;
   audio.volume = 0;
   audio.play().then(() => {
     mbtn.hidden = false; mbtn.classList.add("playing");
@@ -237,6 +244,7 @@ function openInvite(){
   const gate = $("gate");
   gate.classList.add("open");
   playMusic();
+  petalStop = performance.now() + 22000;
   for (let i = 0; i < 9; i++) addPetal(true);
   startPetals();
   burst(W / 2, H / 2, 28);
@@ -244,7 +252,7 @@ function openInvite(){
     document.body.classList.remove("locked"); document.body.classList.add("in");
     gate.classList.add("fade", "gone");
     typeName("groomName", D.groom.name, .4);
-    typeName("brideName", D.bride.name, .4 + D.groom.name.length * .09 + .6);
+    typeName("brideName", D.bride.name, .4 + D.groom.name.length * .05 + .4);
     ups.forEach(u => u());
   }, 1300);
   setTimeout(() => gate.remove(), 3200);
@@ -259,7 +267,7 @@ let startY = null, h0 = 0, isOpen = false;
 function setOpen(){
   if (isOpen) return; isOpen = true;
   paper.classList.remove("drag"); paper.style.height = FULL + "px"; scroll.classList.add("opened");
-  setTimeout(() => { const r = paper.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 40); }, 450);
+  setTimeout(() => { const r = paper.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 40); startPetals(); }, 450);
 }
 tassel.addEventListener("pointerdown", e => { startY = e.clientY; h0 = paper.offsetHeight; paper.classList.add("drag"); tassel.setPointerCapture(e.pointerId); });
 tassel.addEventListener("pointermove", e => {
