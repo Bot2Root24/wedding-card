@@ -54,7 +54,7 @@ const TOUCH = `<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="9" fill="rgba
 
 /* ---------------- fill content ---------------- */
 $("m1").textContent = D.monogram[0]; $("m2").textContent = D.monogram[1];
-$("ganesh").innerHTML = GANESH; $("sealG").innerHTML = GANESH;
+$("ganesh").innerHTML = GANESH; $("ganesh2").innerHTML = GANESH; $("sealG").innerHTML = GANESH;
 document.querySelectorAll(".corner").forEach(c => c.innerHTML = CORNER);
 $("hand").innerHTML = TOUCH;
 txt("inviteLine", D.invitationLine);
