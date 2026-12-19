@@ -38,9 +38,9 @@ window.DETAILS = {
   },
 
   venue: {
-    name: "Family courtyard",
-    address: "Groom's venue",
-    mapsUrl: "https://maps.app.goo.gl/yxhZfYsX32LKz9Mm7",
+    name: "Shanti Villa · RSSD",
+    address: "Groom's venue · Family courtyard",
+    mapsUrl: "https://www.google.com/maps/place/Shanti+Villa+-+RSSD/@26.0965396,74.1996778,17z/data=!4m6!3m5!1s0x39699d918cf81107:0x3daba5527cdc5bd1!8m2!3d26.0965396!4d74.1996778",
   },
 
   // Background song. Put the MP3 next to index.html. Empty = no music button.
