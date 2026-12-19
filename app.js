@@ -164,14 +164,17 @@ document.querySelectorAll(".reveal").forEach(el => revealObs.observe(el));
 
 /* ---------------- typed names ---------------- */
 function typeName(id, name, delay){
-  $(id).innerHTML = [...name].map((c, i) => `<span class="ch" style="animation-delay:${delay + i * .05}s">${esc(c)}</span>`).join("");
+  const el = $(id);
+  el.innerHTML = [...name].map((c, i) => `<span class="ch" style="animation-delay:${delay + i * .05}s">${esc(c)}</span>`).join("");
+  setTimeout(() => { el.textContent = name; }, (delay + name.length * .05 + .7) * 1000);
 }
 
 /* ---------------- petals + confetti (canvas) ---------------- */
 const cv = $("petals"), cx = cv.getContext("2d");
+const cv2 = $("confetti"), cx2 = cv2.getContext("2d");   // confetti sits above the content
 const DPR = Math.min(devicePixelRatio || 1, 2);
 let W = 0, H = 0;
-function size(){ W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR; cx.setTransform(DPR, 0, 0, DPR, 0, 0); }
+function size(){ W = innerWidth; H = innerHeight; for (const [c, g] of [[cv, cx], [cv2, cx2]]){ c.width = W * DPR; c.height = H * DPR; g.setTransform(DPR, 0, 0, DPR, 0, 0); } }
 size(); addEventListener("resize", size);
 const COLORS = ["#f3d3d0", "#e9b7b9", "#dccff0", "#fffaf2", "#e8cf8f"];
 const PETALS = ["#f3d3d0", "#ecc0c3", "#f7e3dc", "#fffaf2"];
@@ -190,17 +193,21 @@ function addPetal(top){
     vy: .35 + Math.random() * .5, ph: Math.random() * 6.28, r: Math.random() * 6.28, vr: (Math.random() - .5) * .04,
     img: sprites[Math.floor(Math.random() * sprites.length)]});
 }
-function burst(x, y, n = 70){
+const CONF = ["#c39a4b", "#e8cf8f", "#d98a95", "#e2a3a8", "#9a82c4", "#c7b6e6", "#8fa07e", "#ffffff"];
+// a = launch angle (radians, -PI/2 = straight up), spread = cone width
+function burst(x, y, n = 70, a0 = null, spread = Math.PI * 2, power = 1){
   for (let i = 0; i < n; i++){
-    const a = Math.random() * Math.PI * 2, v = 2 + Math.random() * 4;
-    bits.push({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 4, life: 1, c: COLORS[i % COLORS.length], w: 4 + Math.random() * 5, r: Math.random() * 6});
+    const a = a0 === null ? Math.random() * Math.PI * 2 : a0 + (Math.random() - .5) * spread;
+    const v = (3 + Math.random() * 6) * power;
+    bits.push({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - (a0 === null ? 3 : 0), life: 1, c: CONF[i % CONF.length],
+      w: 6 + Math.random() * 6, r: Math.random() * 6, round: Math.random() < .3, flip: Math.random() * 6});
   }
 }
 let running = false, last = 0;
 function frame(t){
   if (!running) return;
   const dt = Math.min(2, (t - last) / 16.7 || 1); last = t;
-  cx.clearRect(0, 0, W, H);
+  cx.clearRect(0, 0, W, H); cx2.clearRect(0, 0, W, H);
   for (const p of petals){
     p.y += p.vy * dt; p.ph += .02 * dt; p.x += Math.sin(p.ph) * .6 * dt; p.r += p.vr * dt;
     if (p.y > H + 30){ if (performance.now() < petalStop){ p.y = -30; p.x = Math.random() * W; } else { p.dead = true; continue; } }
@@ -208,12 +215,14 @@ function frame(t){
     cx.globalAlpha = .7; cx.drawImage(p.img, -14, -20); cx.globalAlpha = 1; cx.restore();
   }
   for (let i = bits.length - 1; i >= 0; i--){
-    const b = bits[i]; b.vy += .18 * dt; b.vx *= .985; b.x += b.vx * dt; b.y += b.vy * dt; b.life -= .012 * dt; b.r += .1;
-    if (b.life <= 0){ bits.splice(i, 1); continue; }
-    cx.globalAlpha = b.life; cx.fillStyle = b.c; cx.save(); cx.translate(b.x, b.y); cx.rotate(b.r); cx.fillRect(-b.w / 2, -b.w / 4, b.w, b.w / 2); cx.restore(); cx.globalAlpha = 1;
+    const b = bits[i]; b.vy += .16 * dt; b.vx *= .985; b.x += b.vx * dt; b.y += b.vy * dt; b.life -= .008 * dt; b.r += .08 * dt; b.flip += .15 * dt;
+    if (b.life <= 0 || b.y > H + 20){ bits.splice(i, 1); continue; }
+    cx2.globalAlpha = Math.min(1, b.life * 1.6); cx2.fillStyle = b.c; cx2.save(); cx2.translate(b.x, b.y); cx2.rotate(b.r); cx2.scale(1, Math.cos(b.flip));
+    if (b.round){ cx2.beginPath(); cx2.arc(0, 0, b.w / 3, 0, 6.283); cx2.fill(); } else cx2.fillRect(-b.w / 2, -b.w / 4, b.w, b.w / 2);
+    cx2.restore(); cx2.globalAlpha = 1;
   }
   for (let i = petals.length - 1; i >= 0; i--) if (petals[i].dead) petals.splice(i, 1);
-  if (!petals.length && !bits.length){ running = false; cx.clearRect(0, 0, W, H); return; }
+  if (!petals.length && !bits.length){ running = false; cx.clearRect(0, 0, W, H); cx2.clearRect(0, 0, W, H); return; }
   requestAnimationFrame(frame);
 }
 function startPetals(){ if (running) return; running = true; last = performance.now(); requestAnimationFrame(frame); }
@@ -267,7 +276,13 @@ let startY = null, h0 = 0, isOpen = false;
 function setOpen(){
   if (isOpen) return; isOpen = true;
   paper.classList.remove("drag"); paper.style.height = FULL + "px"; scroll.classList.add("opened");
-  setTimeout(() => { const r = paper.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 40); startPetals(); }, 450);
+  setTimeout(() => {
+    const r = paper.getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top + r.height * .45, 70, null, 0, 1.1);          // pop from the date
+    burst(r.left - 6, r.bottom, 45, -Math.PI / 2 + .45, .6, 1.6);                     // left cannon
+    burst(r.right + 6, r.bottom, 45, -Math.PI / 2 - .45, .6, 1.6);                    // right cannon
+    startPetals();
+  }, 500);
 }
 tassel.addEventListener("pointerdown", e => { startY = e.clientY; h0 = paper.offsetHeight; paper.classList.add("drag"); tassel.setPointerCapture(e.pointerId); });
 tassel.addEventListener("pointermove", e => {
