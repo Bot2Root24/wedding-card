@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raghuveer Weds Jhinal</title>
+<meta name="claude:search" content="An animated Hindu wedding invitation website made for phones. Guests tap to open an embossed sage gatefold card, read the couple's names, pull a scroll to reveal the date, swipe through the wedding functions and open the venue on a map. Soft pastel ivory, blush, lavender and sage with champagne gold and a Ganesh ji emblem, like a digital shaadi card or e-invite.">
+<meta name="description" content="You are invited to the wedding of Raghuveer and Jhinal.">
+<meta property="og:title" content="Raghuveer Weds Jhinal">
+<meta property="og:description" content="Tap to open our wedding invitation.">
+<meta name="theme-color" content="#c9d3bf">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Mukta:wght@300;400;500&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+<!-- Loader -->
+<div id="loader"><div class="ring"></div><p>Preparing your invitation…</p></div>
+
+<!-- Opening: embossed gatefold card -->
+<section id="gate" aria-label="Tap to open the invitation">
+  <div class="wisteria top-w"></div>
+  <div class="doors">
+    <div class="door left"></div>
+    <div class="door right"></div>
+    <button class="seal" id="openBtn" aria-label="Open the invitation">
+      <span class="seal-g" id="sealG"></span>
+      <span class="seal-mono"><b id="m1">R</b><i>&amp;</i><b id="m2">J</b></span>
+      <span class="seal-tap">Tap to open</span>
+    </button>
+  </div>
+  <p class="tap-hint">You are invited</p>
+</section>
+
+<canvas id="petals" aria-hidden="true"></canvas>
+<div class="wisteria fixed-w" aria-hidden="true"></div>
+<div class="corner c-tl" aria-hidden="true"></div>
+<div class="corner c-tr" aria-hidden="true"></div>
+<div class="corner c-bl" aria-hidden="true"></div>
+<div class="corner c-br" aria-hidden="true"></div>
+
+<main id="invite">
+
+  <!-- Names -->
+  <section class="screen hero">
+    <div class="arch">
+      <div class="ganesh reveal" id="ganesh"></div>
+      <p class="shloka reveal">॥ श्री गणेशाय नमः ॥</p>
+      <p class="small reveal" id="inviteLine"></p>
+      <h1 class="name" id="groomName"></h1>
+      <p class="weds reveal">weds</p>
+      <h1 class="name" id="brideName"></h1>
+      <p class="date-line reveal" id="heroDate"></p>
+    </div>
+    <div class="scroll-cue" aria-hidden="true"><span></span></div>
+  </section>
+
+  <!-- Save the date: pull scroll -->
+  <section class="sec">
+    <p class="kicker reveal">Save the date</p>
+    <h2 class="reveal">Pull to reveal</h2>
+    <div class="scroll" id="scroll">
+      <div class="rod"></div>
+      <div class="paper" id="paper">
+        <div class="paper-in">
+          <p class="p-day" id="sDay"></p>
+          <p class="p-num" id="sNum"></p>
+          <p class="p-month" id="sMonth"></p>
+          <p class="p-time" id="sTime"></p>
+        </div>
+      </div>
+      <div class="rod bottom">
+        <button class="tassel" id="tassel" aria-label="Pull the tassel to open the scroll"><span class="cord"></span><span class="knot"></span><span class="fringe"></span></button>
+        <div class="hand" id="hand" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="count reveal" id="count"></div>
+    <a class="btn reveal" id="calBtn" target="_blank" rel="noopener">Add to calendar</a>
+  </section>
+
+  <!-- Functions -->
+  <section class="sec">
+    <p class="kicker reveal">Swipe through the celebrations</p>
+    <h2 class="reveal">Wedding festivities</h2>
+    <div class="carousel" id="fnCar"></div>
+    <div class="car-nav"><button class="nav-b" data-car="fnCar" data-d="-1" aria-label="Previous">‹</button><div class="dots" id="fnDots"></div><button class="nav-b" data-car="fnCar" data-d="1" aria-label="Next">›</button></div>
+  </section>
+
+  <!-- Reception -->
+  <section class="sec">
+    <div class="reception reveal">
+      <div class="bloom b1"></div><div class="bloom b2"></div>
+      <p class="kicker light">After the celebrations</p>
+      <h2>Reception</h2>
+      <p class="rec-sub" id="recSub"></p>
+      <p id="recDate"></p>
+      <p id="recPlace"></p>
+      <p class="dress" id="recDress"></p>
+    </div>
+  </section>
+
+  <!-- Venue -->
+  <section class="sec">
+    <p class="kicker reveal">Find your way</p>
+    <h2 class="reveal">The venue</h2>
+    <a class="map reveal" id="mapCard" target="_blank" rel="noopener" aria-label="Open the venue in Google Maps">
+      <svg viewBox="0 0 320 190" aria-hidden="true">
+        <rect width="320" height="190" rx="18" fill="#f5f0e8"/>
+        <path d="M0 140 C60 120 90 160 160 135 S270 90 320 110" stroke="#dfe3ef" stroke-width="26" fill="none"/>
+        <path d="M40 0 L70 190 M210 0 L250 190 M0 60 L320 40" stroke="#fff" stroke-width="9"/>
+        <circle cx="270" cy="150" r="16" fill="#dfe6d6"/><circle cx="60" cy="40" r="12" fill="#dfe6d6"/>
+        <path class="route" d="M38 168 C80 150 70 100 120 96 S190 120 205 80 S240 52 250 50" stroke="#a993c9" stroke-width="4" fill="none" stroke-dasharray="8 7" stroke-linecap="round"/>
+        <g class="pin"><path d="M250 50 c-11 0 -19 8 -19 18 c0 13 19 30 19 30 s19 -17 19 -30 c0 -10 -8 -18 -19 -18z" fill="#4f3b62"/><circle cx="250" cy="68" r="7" fill="#e3cd9c"/></g>
+      </svg>
+      <span class="map-name" id="venueName"></span>
+      <span class="map-addr" id="venueAddr"></span>
+    </a>
+    <div class="row">
+      <a class="btn" id="dirBtn" target="_blank" rel="noopener">Get directions</a>
+      <button class="btn ghost" id="copyBtn" type="button">Copy address</button>
+    </div>
+  </section>
+
+  <!-- Closing -->
+  <section class="sec closing">
+    <div class="ganesh small-g reveal" id="ganesh2"></div>
+    <p class="hi reveal" id="closeHi"></p>
+    <h2 class="reveal">We can't wait to celebrate with you</h2>
+    <p class="reveal" id="closeLine"></p>
+    <a class="btn wa reveal" id="rsvpBtn" target="_blank" rel="noopener">Confirm on WhatsApp</a>
+    <p class="families reveal" id="families"></p>
+    <p class="mono-end reveal" id="monoEnd"></p>
+  </section>
+</main>
+
+<button id="music" class="music" aria-label="Play or pause music" hidden><span></span><span></span><span></span><span></span></button>
+<audio id="song" loop preload="auto"></audio>
+
+<script src="details.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
